@@ -94,3 +94,186 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+/* Profile page styles */
+.profile-page {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+}
+
+.profile-card {
+  display: flex;
+  gap: 1rem;
+  align-items: start;
+  background: rgba(255,255,255,0.03);
+  padding: 1rem;
+  border-radius: 10px;
+  margin-bottom: 1.25rem;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+.background: linear-gradient(135deg,#646cff,#f7df1e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* keep styles minimal for initial profile features */
+
+.profile-info {
+  text-align: left;
+}
+
+#intro {
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  margin-top: 0.5rem;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(0,0,0,0.12);
+  color: inherit;
+}
+
+.career-section h2 {
+  margin-top: 1rem;
+}
+
+.career-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.career-form input,
+.career-form select {
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(0,0,0,0.08);
+  color: inherit;
+}
+.career-form button {
+  padding: 0.5rem 0.8rem;
+}
+
+.career-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.career-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.02);
+  margin-bottom: 0.5rem;
+}
+.career-main {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.role { font-weight: 600; }
+.company { color: #aaa; font-size: 0.95rem }
+.years { color: #999 }
+
+.badge {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.importance-high { background: #ff6b6b33; color: #ff6b6b; border: 1px solid #ff6b6b22 }
+.importance-medium { background: #ffd16633; color: #c07d00; border: 1px solid #ffd16622 }
+.importance-low { background: #8bd3a833; color: #2c8a50; border: 1px solid #8bd3a822 }
+
+.career-item .remove {
+  background: transparent;
+  border: none;
+  color: #bbb;
+  cursor: pointer;
+}
+.career-item .remove:hover { color: #ff6b6b }
+
+@media (max-width: 640px) {
+  .profile-card { flex-direction: column; align-items: center; text-align: center }
+  .profile-info { width: 100% }
+  .career-form { flex-direction: column; align-items: stretch }
+}
+
+/* Simple intro page styles */
+.intro-page {
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+}
+.intro-card {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  background: rgba(255,255,255,0.02);
+  padding: 1rem;
+  border-radius: 10px;
+}
+.avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 999px;
+  background: linear-gradient(135deg,#646cff,#f7df1e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+}
+.intro-info { flex: 1 }
+.intro-info input,
+.intro-info textarea {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(0,0,0,0.06);
+  color: inherit;
+}
+.intro-info textarea { min-height: 120px; resize: vertical }
+.actions { margin-top: 0.6rem; display: flex; gap: 0.5rem }
+.actions button { padding: 0.5rem 0.8rem; border-radius: 8px }
+
+.preview { margin-top: 1.2rem; text-align: left }
+.preview h2 { margin-bottom: 0.5rem }
+
+@media (max-width: 640px) {
+  .intro-card { flex-direction: column; align-items: stretch }
+}
+
+/* toast */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(8px);
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  padding: 0.6rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+#toast.visible { opacity: 1; transform: translateX(-50%) translateY(0) }
